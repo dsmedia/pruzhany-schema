@@ -168,7 +168,9 @@ comparisons; 1.2.0's `masthead` and `imprint` subtypes are appended to the basel
 enum in `zod/tests/masthead-imprint-baseline.ts`, and 1.3.0 appends exactly `fiction` in
 `zod/tests/fiction-baseline.ts`. The 1.4.0 heading-item contract adds only the optional,
 nullable string `PrintedSection.heading_item_id` in `zod/tests/heading-item-baseline.ts`.
-The Python comparison prescribes the same added stamps, subtypes and field.
+The owner's 13 December 2026 ruling adds only the optional, nullable year, month or day
+`Fate.before_invasion_death_date` in `zod/tests/fate-before-invasion-baseline.ts`.
+The Python comparison prescribes the same added stamps, subtypes and fields.
 The frozen files stay unchanged. Negative controls
 reject weakened types, patterns, bounds, URI formats and required keys. Round one's obsolete
 byte-identity/stripping assertions follow ticket 20's revised measure. Existing behavior tests

@@ -112,6 +112,8 @@ def validate_Fact(v):
 def validate_Fate(v):
     if v.outcome != 'unknown' and not v.rests_on:
         raise ValueError('known fate needs facts')
+    if v.before_invasion_death_date and v.outcome != 'perished':
+        raise ValueError('before-invasion death date only for a perished fate')
 
 
 def legacyHolocaustFate(fate: Fate) -> HolocaustFateTypes:

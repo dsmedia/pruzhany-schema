@@ -96,7 +96,10 @@ export const NameSchema = NameShape.extend({
 		});
 });
 export type Name = z.infer<typeof NameSchema>;
-export const FateSchema = FateShape.extend({ review: ReviewSchema }).superRefine((v, ctx) => {
+export const FateSchema = FateShape.extend({
+	review: ReviewSchema,
+	before_invasion_death_date: date.nullish(),
+}).superRefine((v, ctx) => {
 	const error = validateFate(v);
 	if (error) ctx.addIssue({ code: 'custom', message: error });
 });
@@ -144,6 +147,8 @@ function validateFact(v: Fact) {
 }
 function validateFate(v: Fate) {
 	if (v.outcome !== 'unknown' && !v.rests_on.length) return 'known fate needs facts';
+	if (v.before_invasion_death_date && v.outcome !== 'perished')
+		return 'before-invasion death date only for a perished fate';
 }
 export function legacyHolocaustFate(fate: Fate): HolocaustFate {
 	return (fate.outcome === 'perished' || fate.outcome === 'survived') &&

@@ -54,6 +54,16 @@ change('Citation','non-English quote without English is refused',quote='Fiktive 
 change('Fact','all fact payload shapes',True,date={'start':'1940'},place_id='fictional-place',organization_id='fictional-org',event_id='fictional-event',related_person_id='fictional-relative',relationship_type='child_of',related_name='Fictional Relative',qualifiers={'fictional':'value'},holocaust_related=False)
 change('Name','name citations',True,lang='en',citations=[citation])
 change('Fate','fate summary',True,summary='Fictional summary')
+# A checked death date before the June 1941 invasion: a real calendar year, month or day,
+# in ASCII digits, and only on a perished fate.
+perished=dict(outcome='perished',rests_on=['fictional-fact'])
+for d in ['1939','1939-09','1939-09-10','1940-02-29']:
+    change('Fate',f'before-invasion death date {d}',True,before_invasion_death_date=d,**perished)
+for d in ['1941-02-30','1941-02-29','1940-13','1939-00','0000','0000-01-01','1939-9','\u0661\u0669\u0664\u0660','1939-09-10T00:00','']:
+    change('Fate',f'before-invasion death date {d!r} refused',before_invasion_death_date=d,**perished)
+for outcome in ('survived','died_before','not_applicable'):
+    change('Fate',f'before-invasion death date on a {outcome} fate',outcome=outcome,rests_on=['fictional-fact'],before_invasion_death_date='1939')
+change('Fate','before-invasion death date on an unknown fate',before_invasion_death_date='1939')
 change('Mention','mention metadata',True,role='named',title='Fictional title',function='Fictional function',wkd_id='fictional-id')
 
 for model, field, enum in [('Fact','type',v.FactTypes),('Fact','relationship_type',v.RelationshipTypes),('Fact','evidence_confidence',v.Confidence),('Fact','identity_confidence',v.Confidence),('Fact','status',v.ClaimStatus),('Name','kind',v.NameKinds),('Mention','role',v.MentionRoles),('Source','kind',v.SourceKinds),('Review','state',v.ReviewStates),('Fate','outcome',v.FateOutcomes),('Fate','confidence',v.Confidence)]:

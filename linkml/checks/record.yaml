@@ -37,6 +37,12 @@ bases:
     start: '1938'
   Review:
     state: pending
+  Fate:
+    outcome: unknown
+    confidence: possible
+    rests_on: []
+    review:
+      state: pending
   Source:
     id: source-a
     kind: book
@@ -570,7 +576,8 @@ checks:
 
   - id: fate
     holds: >-
-      A known fate rests on at least one fact.
+      A known fate rests on at least one fact, and only a perished fate carries a death
+      date before the invasion.
     zod:
       - file: zod/sourced-entities.schema.ts
         at: FateSchema
@@ -589,6 +596,21 @@ checks:
           A fate whose outcome is not unknown rests on at least one fact.
         why: >-
           In a rule's condition the generator drops a list's length (measured).
+      - holds: >-
+          A death date before the invasion comes only with a perished fate.
+        how: linkml_rule
+        class: Fate
+        rule: >-
+          A death date before the invasion comes only with a perished fate: on any other
+          outcome it would have to be empty, which a date never is.
+        passes:
+          outcome: perished
+          rests_on: [fact-a]
+          before_invasion_death_date: '1939-09-10'
+        fails:
+          outcome: survived
+          rests_on: [fact-a]
+          before_invasion_death_date: '1939-09-10'
 
   - id: site-citation
     holds: >-

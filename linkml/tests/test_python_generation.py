@@ -72,6 +72,11 @@ class PythonGeneration(unittest.TestCase):
                 {'items': {'$ref': '#/$defs/PlaceIdentifier'}, 'minItems': 1, 'type': 'array'},
                 {'type': 'null'}], 'default': None}}
                for name in ('SharedPerson', 'SharedOrganization')},
+            # A checked death date before the June 1941 invasion, 13 December 2026: one
+            # optional year, month or day.
+            'Fate': {'before_invasion_death_date': {'anyOf': [
+                {'type': 'string', 'pattern': r'^\d{4}(-\d{2}(-\d{2})?)?$'},
+                {'type': 'null'}], 'default': None}},
         }
         # Ticket 01: exact required paper fields and optional-code id patterns.
         for name in ('Edition', 'Page', 'ContentItem'):

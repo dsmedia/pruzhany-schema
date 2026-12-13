@@ -61,6 +61,7 @@ Name: pruzhany_fates_list
 | [author](author.md) | Who wrote the source: an institution, never a member of its staff. |
 | [based_on](based_on.md) | The exact printed text the title was made from, and where it is printed. |
 | [bbox](bbox.md) | The box on the picture: left, top, width and height, in the picture's pixels. |
+| [before_invasion_death_date](before_invasion_death_date.md) | For a perished person who died before the German invasion of 22 June 1941 that reached Pruzhany, the date of death, as far as it is known. Present only once that date was checked against its sources and judged to stand; the site then says the person died on that date, before the German invasion of June 1941. A death before the invasion may have come under German rule elsewhere, so the phase is named by that date, never by a regime. |
 | [birth_year](birth_year.md) | The one year of birth the person's own records give. |
 | [birth_year_known](birth_year_known.md) | The people whose own records give one year of birth, children or not. |
 | [birth_years](birth_years.md) | The years of birth that disagree, in order. |

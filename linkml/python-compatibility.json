@@ -723,7 +723,26 @@
 				"extra": "forbid",
 				"strict": true
 			},
-			"order": ["outcome", "confidence", "rests_on", "review", "summary"],
+			"order": [
+				"outcome",
+				"confidence",
+				"rests_on",
+				"review",
+				"summary",
+				"before_invasion_death_date"
+			],
+			"fields": {
+				"before_invasion_death_date": {
+					"type_hooks": [
+						{
+							"mode": "After",
+							"module": "sourced_entities",
+							"function": "valid_date",
+							"path": []
+						}
+					]
+				}
+			},
 			"validators": [
 				{
 					"name": "validate_contract",
@@ -731,7 +750,24 @@
 					"function": "_Fate__validate_contract",
 					"mode": "after"
 				}
-			]
+			],
+			"conditions": {
+				"if": {
+					"properties": {
+						"outcome": {
+							"enum": ["died_before", "not_applicable", "survived", "unknown"]
+						}
+					},
+					"required": ["outcome"]
+				},
+				"then": {
+					"properties": {
+						"before_invasion_death_date": {
+							"pattern": "^$"
+						}
+					}
+				}
+			}
 		},
 		"FatesList": {
 			"module": "fates_list",
