@@ -24,6 +24,8 @@ URI: [pc:Fate](https://pruzhany.org/ns/sourced-entities#Fate)
  classDiagram
     class Fate
     click Fate href "../Fate/"
+      Fate : before_invasion_death_date
+        
       Fate : confidence
         
           
@@ -78,6 +80,7 @@ URI: [pc:Fate](https://pruzhany.org/ns/sourced-entities#Fate)
 | [rests_on](rests_on.md) | 1..* <br/> [String](String.md) | The facts the outcome rests on, by their ids in the record. | direct |
 | [review](review.md) | 1 <br/> [Review](Review.md) | Whether a person has reviewed the outcome. | direct |
 | [summary](summary.md) | 0..1 <br/> [String](String.md) | A short summary in words. | direct |
+| [before_invasion_death_date](before_invasion_death_date.md) | 0..1 <br/> [IsoYearMonthOrDay](IsoYearMonthOrDay.md) | For a perished person who died before the German invasion of 22 June 1941 that reached Pruzhany, the date of death, as far as it is known. Present only once that date was checked against its sources and judged to stand; the site then says the person died on that date, before the German invasion of June 1941. A death before the invasion may have come under German rule elsewhere, so the phase is named by that date, never by a regime. | direct |
 
 
 
@@ -181,6 +184,19 @@ attributes:
     domain_of:
     - Fate
     range: string
+  before_invasion_death_date:
+    name: before_invasion_death_date
+    description: For a perished person who died before the German invasion of 22 June
+      1941 that reached Pruzhany, the date of death, as far as it is known. Present
+      only once that date was checked against its sources and judged to stand; the
+      site then says the person died on that date, before the German invasion of June
+      1941. A death before the invasion may have come under German rule elsewhere,
+      so the phase is named by that date, never by a regime.
+    from_schema: https://pruzhany.org/ns/sourced_entities
+    rank: 1000
+    domain_of:
+    - Fate
+    range: IsoYearMonthOrDay
 
 ```
 </details>
@@ -248,6 +264,20 @@ attributes:
     domain_of:
     - Fate
     range: string
+  before_invasion_death_date:
+    name: before_invasion_death_date
+    description: For a perished person who died before the German invasion of 22 June
+      1941 that reached Pruzhany, the date of death, as far as it is known. Present
+      only once that date was checked against its sources and judged to stand; the
+      site then says the person died on that date, before the German invasion of June
+      1941. A death before the invasion may have come under German rule elsewhere,
+      so the phase is named by that date, never by a regime.
+    from_schema: https://pruzhany.org/ns/sourced_entities
+    rank: 1000
+    owner: Fate
+    domain_of:
+    - Fate
+    range: IsoYearMonthOrDay
 
 ```
 </details></div>

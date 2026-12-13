@@ -8,7 +8,7 @@ The four issue documents, the editions catalog and the shared record each have a
 
 “Required” in the tables means required by LinkML. Some runtime validators require a key while accepting null; those differences are listed under “Validator responsibilities”. An optional LinkML field generally also accepts null. Value ranges named in the tables are defined in “Types and vocabularies”. Mappings describe alignment with the pinned EHRI and RiC-O terms; they do not claim EHRI acceptance.
 
-Definition fingerprint: `5aff32a66d6412c64b01f3fd59fa7828b1500be2ac53892075478615b7612321`.
+Definition fingerprint: `d7d6357e44e3aca6a4cd7fb7527fc8d742284e20300d651fc5af2a647b475464`.
 
 ## What the Pruzhany issue documents share
 
@@ -660,6 +660,7 @@ Meaning: No direct mapping recorded.
 
 | Field | What it holds | Value | Required | Standard mapping |
 | --- | --- | --- | --- | --- |
+| `before_invasion_death_date` | For a perished person who died before the German invasion of 22 June 1941 that reached Pruzhany, the date of death, as far as it is known. Present only once that date was checked against its sources and judged to stand; the site then says the person died on that date, before the German invasion of June 1941. A death before the invasion may have come under German rule elsewhere, so the phase is named by that date, never by a regime. | IsoYearMonthOrDay | No | No direct mapping recorded |
 | `confidence` | How sure the outcome is. | Confidence | Yes | No direct mapping recorded |
 | `outcome` | What became of the person: unknown, perished, survived, died before, or not applicable. | FateOutcomes | Yes | No direct mapping recorded |
 | `rests_on` | The facts the outcome rests on, by their ids in the record. | list of string | Yes | No direct mapping recorded |

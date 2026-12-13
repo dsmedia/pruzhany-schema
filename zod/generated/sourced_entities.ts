@@ -67,6 +67,7 @@ export const FateShape = z.strictObject({
 	rests_on: z.array(z.string()),
 	review: ReviewShape,
 	summary: z.string().nullish(),
+	before_invasion_death_date: z.string().regex(pattern3).nullish(),
 });
 
 export const SourceShape = z.strictObject({

@@ -5,8 +5,8 @@
     "ontology.ttl": "61d32d991d656f5570a2ed2776cde0fc40551060ace7bc92154729aeb47363ec",
     "shapes.ttl": "1a3c8a08bef7c9975beef8b41a417d6f4c7d3a82e7812e86ca4fd410945defa3"
   },
-  "contract_sha256": "2d57c2dff2f6f9bbcc5bc4ffd6739667c031c8225ea8bb3f987639d46bf495da",
-  "index_sha256": "8c18e4c0a8d8e52647cbdb847342c0ceee0e0e6dd84c3a0d16f6dac27423205c",
+  "contract_sha256": "179d96b3463c1e1444f5fbe6bbffeced4ab1675d65aab700a5160b62cd821bc7",
+  "index_sha256": "bd44dfbd60ca0b4efddc886854c26159a946b0c69564f444c339783ef042cc6d",
   "models": {
     "Attribution": {
       "description": "Who made or allowed something, on what day, with an optional note.",
@@ -2352,7 +2352,7 @@
     "linkml/schema/shared.yaml": "e68e1362929fae5168da72f35490282d852fa07d490afa27c4c0d0fa1bb189b7",
     "linkml/schema/shared_record.yaml": "b747f93bdd259a8442789c21e1800cb23a36c185bb610021629c329e82cf87d6",
     "linkml/schema/site_common.yaml": "2d08d54d2f22f2992a80976f46439252f6e6d1baf8d4996791d1e35e78e07ce3",
-    "linkml/schema/sourced_entities.yaml": "a1ff33b46438af29d46c29f0085a0d7bb4c566b5440764de6739c9d7e82f2871",
+    "linkml/schema/sourced_entities.yaml": "accc4f407a120495b63becd54563137958e133f0e8691f3a4b7915e5aca60a24",
     "linkml/schema/types.yaml": "8556968f87785be2a6c97a9b88d8a7e63d59bacf25dd1955fbb5266fe1f271b9",
     "linkml/schema/vocabulary.yaml": "9af4d52ce1da28c7403827b7a1fbfffd7e1460586182e5c2123115f81c22f4d7",
     "vocabulary/profile.ttl": "44fc01c3a5672de7152928466ec2221b029454679446dc5925bedaf7afd84778"

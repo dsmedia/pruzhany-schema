@@ -723,7 +723,14 @@
 				"extra": "forbid",
 				"strict": true
 			},
-			"order": ["outcome", "confidence", "rests_on", "review", "summary"],
+			"order": [
+				"outcome",
+				"confidence",
+				"rests_on",
+				"review",
+				"summary",
+				"before_invasion_death_date"
+			],
 			"validators": [
 				{
 					"name": "validate_contract",

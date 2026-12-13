@@ -79,6 +79,7 @@ Name: pruzhany_shared_record
 | [based_on](based_on.md) | The exact printed text the title was made from, and where it is printed. |
 | [basis](basis.md) | What the permission rests on: an institution's terms, the holder's licence, the family's permission, the public domain, or the owner's family papers. |
 | [bbox](bbox.md) | The box on the picture: left, top, width and height, in the picture's pixels. |
+| [before_invasion_death_date](before_invasion_death_date.md) | For a perished person who died before the German invasion of 22 June 1941 that reached Pruzhany, the date of death, as far as it is known. Present only once that date was checked against its sources and judged to stand; the site then says the person died on that date, before the German invasion of June 1941. A death before the invasion may have come under German rule elsewhere, so the phase is named by that date, never by a regime. |
 | [block_ids](block_ids.md) | The regions on that page, by their ids in the pages document, in reading order. |
 | [bucket](bucket.md) | The private storage bucket, apart from the page pictures' bucket. |
 | [by](by.md) | Who made it or allowed it: a person, a session or a program. |
