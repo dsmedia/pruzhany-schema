@@ -1017,6 +1017,21 @@
         "Fate": {
             "additionalProperties": false,
             "description": "What became of a person in the Holocaust, as far as the record shows, the facts it rests on and its review.",
+            "if": {
+                "properties": {
+                    "outcome": {
+                        "enum": [
+                            "unknown",
+                            "survived",
+                            "died_before",
+                            "not_applicable"
+                        ]
+                    }
+                },
+                "required": [
+                    "outcome"
+                ]
+            },
             "properties": {
                 "before_invasion_death_date": {
                     "description": "For a perished person who died before the German invasion of 22 June 1941 that reached Pruzhany, the date of death, as far as it is known. Present only once that date was checked against its sources and judged to stand; the site then says the person died on that date, before the German invasion of June 1941. A death before the invasion may have come under German rule elsewhere, so the phase is named by that date, never by a regime.",
@@ -1059,6 +1074,13 @@
                 "rests_on",
                 "review"
             ],
+            "then": {
+                "properties": {
+                    "before_invasion_death_date": {
+                        "pattern": "^$"
+                    }
+                }
+            },
             "title": "Fate",
             "type": "object"
         },

@@ -750,7 +750,24 @@
 					"function": "_Fate__validate_contract",
 					"mode": "after"
 				}
-			]
+			],
+			"conditions": {
+				"if": {
+					"properties": {
+						"outcome": {
+							"enum": ["died_before", "not_applicable", "survived", "unknown"]
+						}
+					},
+					"required": ["outcome"]
+				},
+				"then": {
+					"properties": {
+						"before_invasion_death_date": {
+							"pattern": "^$"
+						}
+					}
+				}
+			}
 		},
 		"FatesList": {
 			"module": "fates_list",

@@ -907,6 +907,23 @@ classes:
           person died on that date, before the German invasion of June 1941. A death before
           the invasion may have come under German rule elsewhere, so the phase is named by
           that date, never by a regime.
+    rules:
+      - description: >-
+          A death date before the invasion comes only with a perished fate: on any other
+          outcome it would have to be empty, which a date never is.
+        preconditions:
+          slot_conditions:
+            outcome:
+              equals_string_in:
+                - unknown
+                - survived
+                - died_before
+                - not_applicable
+        postconditions:
+          slot_conditions:
+            before_invasion_death_date:
+              required: false
+              pattern: '^$'
 
   Mention:
     description: >-

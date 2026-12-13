@@ -88,6 +88,18 @@ URI: [pc:Fate](https://pruzhany.org/ns/sourced-entities#Fate)
 
 
 
+## Rules
+
+
+### 
+
+| Rule Applied | Preconditions | Postconditions | Elseconditions |
+|--------------|---------------|----------------|----------------|
+| slot_conditions |```{'outcome': {'equals_string_in': ['unknown', 'survived', 'died_before', 'not_applicable']}}``` |```{'before_invasion_death_date': {'required': False, 'pattern': '^$'}}``` | |
+
+
+
+
 
 
 
@@ -197,6 +209,24 @@ attributes:
     domain_of:
     - Fate
     range: IsoYearMonthOrDay
+rules:
+- preconditions:
+    slot_conditions:
+      outcome:
+        name: outcome
+        equals_string_in:
+        - unknown
+        - survived
+        - died_before
+        - not_applicable
+  postconditions:
+    slot_conditions:
+      before_invasion_death_date:
+        name: before_invasion_death_date
+        required: false
+        pattern: ^$
+  description: 'A death date before the invasion comes only with a perished fate:
+    on any other outcome it would have to be empty, which a date never is.'
 
 ```
 </details>
@@ -278,6 +308,24 @@ attributes:
     domain_of:
     - Fate
     range: IsoYearMonthOrDay
+rules:
+- preconditions:
+    slot_conditions:
+      outcome:
+        name: outcome
+        equals_string_in:
+        - unknown
+        - survived
+        - died_before
+        - not_applicable
+  postconditions:
+    slot_conditions:
+      before_invasion_death_date:
+        name: before_invasion_death_date
+        required: false
+        pattern: ^$
+  description: 'A death date before the invasion comes only with a perished fate:
+    on any other outcome it would have to be empty, which a date never is.'
 
 ```
 </details></div>

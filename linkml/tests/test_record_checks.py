@@ -170,7 +170,7 @@ class TheAccount(unittest.TestCase):
         self.assertEqual(sum(n for key, n in found.items() if key[0] == 'pydantic'), 20)
         self.assertEqual(len(self.checks), 20)
         hows = collections.Counter(part['how'] for _, part in self.parts)
-        self.assertEqual(hows, {'linkml_rule': 45, 'rule_catalog': 48, 'twin_only': 3})
+        self.assertEqual(hows, {'linkml_rule': 46, 'rule_catalog': 48, 'twin_only': 3})
 
     def test_a_planted_refinement_and_a_planted_validator_are_found_and_named(self):
         found = found_in_twins()
@@ -259,6 +259,23 @@ class TheRules(unittest.TestCase):
                 base = self.bases[part['class']]
                 self.assertEqual(errors(part['class'], instance(base, part['passes'])), [])
                 self.assertNotEqual(errors(part['class'], instance(base, part['fails'])), [])
+
+
+class TheBeforeInvasionDeathDate(unittest.TestCase):
+    """Fate.before_invasion_death_date in the generated JSON Schema, as both twins hold it:
+    omitted or null on every outcome, a date only on a perished fate."""
+
+    def test_omission_and_null_for_every_outcome_and_a_date_only_when_perished(self):
+        base = {'confidence': 'possible', 'rests_on': ['fact-a'], 'review': {'state': 'pending'}}
+        outcomes = SCHEMA['$defs']['FateOutcomes']['enum']
+        self.assertIn('perished', outcomes)
+        for outcome in outcomes:
+            with self.subTest(outcome=outcome):
+                fate = dict(base, outcome=outcome)
+                self.assertEqual(errors('Fate', fate), [])
+                self.assertEqual(errors('Fate', dict(fate, before_invasion_death_date=None)), [])
+                dated = errors('Fate', dict(fate, before_invasion_death_date='1939-09-10'))
+                self.assertEqual(dated == [], outcome == 'perished')
 
 
 class TheCatalogRules(unittest.TestCase):

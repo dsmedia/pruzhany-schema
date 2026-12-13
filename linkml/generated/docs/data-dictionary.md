@@ -8,7 +8,7 @@ The four issue documents, the editions catalog and the shared record each have a
 
 “Required” in the tables means required by LinkML. Some runtime validators require a key while accepting null; those differences are listed under “Validator responsibilities”. An optional LinkML field generally also accepts null. Value ranges named in the tables are defined in “Types and vocabularies”. Mappings describe alignment with the pinned EHRI and RiC-O terms; they do not claim EHRI acceptance.
 
-Definition fingerprint: `d7d6357e44e3aca6a4cd7fb7527fc8d742284e20300d651fc5af2a647b475464`.
+Definition fingerprint: `289a6476a83ce58365fd7fbc665f655e1e03511965e8e834d15d71f1e76023b9`.
 
 ## What the Pruzhany issue documents share
 
