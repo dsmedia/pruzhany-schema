@@ -236,7 +236,7 @@ class Fate(Strict):
     rests_on: list[str] = Field(default=...)
     review: Review = Field(default=...)
     summary: None | str = Field(default=None)
-    before_invasion_death_date: Annotated[str, Field(pattern='^\\d{4}(-\\d{2}(-\\d{2})?)?$')] | None = Field(default=None)
+    before_invasion_death_date: Annotated[Annotated[str, Field(pattern='^\\d{4}(-\\d{2}(-\\d{2})?)?$')] | None, AfterValidator(partial(_typed_call, 'sourced_entities', 'valid_date', [], True))] = Field(default=None)
 
     @model_validator(mode='after')
     def validate_contract(self):

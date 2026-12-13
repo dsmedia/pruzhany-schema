@@ -731,6 +731,18 @@
 				"summary",
 				"before_invasion_death_date"
 			],
+			"fields": {
+				"before_invasion_death_date": {
+					"type_hooks": [
+						{
+							"mode": "After",
+							"module": "sourced_entities",
+							"function": "valid_date",
+							"path": []
+						}
+					]
+				}
+			},
 			"validators": [
 				{
 					"name": "validate_contract",

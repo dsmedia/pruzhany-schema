@@ -137,11 +137,6 @@ export const FateSchema = z.strictObject({
 	rests_on: z.array(z.string()),
 	review: ReviewSchema,
 	summary: z.string().nullish(),
-	// Added deliberately after the freeze: a checked death date before the June 1941 invasion.
-	before_invasion_death_date: z
-		.string()
-		.regex(/^\d{4}(-\d{2}(-\d{2})?)?$/)
-		.nullish(),
 });
 export type Fate = z.infer<typeof FateSchema>;
 export const MentionSchema = z.strictObject({
